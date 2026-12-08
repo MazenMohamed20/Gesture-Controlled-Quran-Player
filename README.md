@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MazenMohamed20/MazenMohamed20/main/assets/11-repo-gesture-quran.png" alt="gesture-quran" width="100%">
+</p>
+
 # Gesture-Controlled Quran Player
 
 Play and pause Quran recitation with an open hand and a closed fist, detected with MediaPipe hand landmarks.
@@ -69,3 +73,4 @@ Webcam input, more gestures (next and previous surah, volume), and a choice of r
 ## Author
 
 Mazen Mohamed Fayez, [@MazenMohamed20](https://github.com/MazenMohamed20)
+
