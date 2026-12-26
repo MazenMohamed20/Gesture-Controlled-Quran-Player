@@ -33,6 +33,7 @@ Python, OpenCV, MediaPipe (Tasks API), pygame.
 
 ```
 app/main.py                          the whole application
+requirements.txt                     the three packages it needs
 assets/hand_landmarker.task          MediaPipe hand model
 assets/audio/001 الفاتحة.mp3          Surah Al-Fatiha recitation
 ```
@@ -42,7 +43,7 @@ assets/audio/001 الفاتحة.mp3          Surah Al-Fatiha recitation
 ```bash
 git clone https://github.com/MazenMohamed20/Gesture-Controlled-Quran-Player.git
 cd Gesture-Controlled-Quran-Player
-pip install opencv-python mediapipe pygame
+pip install -r requirements.txt
 ```
 
 `app/main.py` opens `assets/videos/test.mp4`. That video is not in the repository, so add your own clip of a hand opening and closing at that path (or change `video_path` in the script). Then:
@@ -64,7 +65,7 @@ python app/main.py
 ## Limitations
 
 - The open and closed rule is geometric and only looks at four fingers, so a hand turned sideways or upside down can be misread.
-- There is no `requirements.txt`; install the three packages above.
+- The three packages are listed in `requirements.txt` without pinned versions, so a future major release of MediaPipe or pygame could change behaviour.
 
 ## Where it could go
 

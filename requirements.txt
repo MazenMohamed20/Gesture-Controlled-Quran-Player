@@ -1,0 +1,5 @@
+# Gesture-Controlled Quran Player
+# install with: pip install -r requirements.txt
+opencv-python
+mediapipe
+pygame
