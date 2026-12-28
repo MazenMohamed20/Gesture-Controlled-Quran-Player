@@ -6,6 +6,8 @@ import pygame
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
+from gestures import classify_hand
+
 # Project Paths
 base_dir = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..")
@@ -154,87 +156,6 @@ audio_started = False
 
 gesture_action = "WAITING"
 
-# Finger Detection
-def is_finger_open(hand_landmarks, tip, pip):
-
-    return (
-        hand_landmarks[tip].y
-        <
-        hand_landmarks[pip].y
-    )
-
-# Open Hand Recognition
-def is_open_palm(hand_landmarks):
-
-    index_open = is_finger_open(
-        hand_landmarks,
-        8,
-        6
-    )
-
-    middle_open = is_finger_open(
-        hand_landmarks,
-        12,
-        10
-    )
-
-    ring_open = is_finger_open(
-        hand_landmarks,
-        16,
-        14
-    )
-
-    pinky_open = is_finger_open(
-        hand_landmarks,
-        20,
-        18
-    )
-
-    open_fingers = sum([
-        index_open,
-        middle_open,
-        ring_open,
-        pinky_open
-    ])
-
-    return open_fingers >= 4
-
-# Closed Hand / Fist Recognition
-def is_fist(hand_landmarks):
-
-    index_closed = (
-        hand_landmarks[8].y
-        >
-        hand_landmarks[6].y
-    )
-
-    middle_closed = (
-        hand_landmarks[12].y
-        >
-        hand_landmarks[10].y
-    )
-
-    ring_closed = (
-        hand_landmarks[16].y
-        >
-        hand_landmarks[14].y
-    )
-
-    pinky_closed = (
-        hand_landmarks[20].y
-        >
-        hand_landmarks[18].y
-    )
-
-    closed_fingers = sum([
-        index_closed,
-        middle_closed,
-        ring_closed,
-        pinky_closed
-    ])
-
-    return closed_fingers >= 4
-
 # Audio Player
 pygame.mixer.init()
 
@@ -332,17 +253,7 @@ while True:
 
         # Detect Gesture
 
-        if is_open_palm(hand_landmarks):
-
-            gesture = "OPEN HAND"
-
-        elif is_fist(hand_landmarks):
-
-            gesture = "CLOSED HAND"
-
-        else:
-
-            gesture = "UNKNOWN"
+        gesture = classify_hand(hand_landmarks)
 
 
         # OPEN HAND = PLAY / RESUME
