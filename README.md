@@ -32,10 +32,13 @@ Python, OpenCV, MediaPipe (Tasks API), pygame.
 ## Repository layout
 
 ```
-app/main.py                          the whole application
+app/main.py                          the video loop, the detector and playback
+app/gestures.py                      the open-hand / fist rules, free of OpenCV
+tests/test_gestures.py               tests for those rules
 requirements.txt                     the three packages it needs
 assets/hand_landmarker.task          MediaPipe hand model
 assets/audio/001 الفاتحة.mp3          Surah Al-Fatiha recitation
+.github/workflows/tests.yml          runs the tests on every push
 ```
 
 ## Run it locally
@@ -51,6 +54,16 @@ pip install -r requirements.txt
 ```bash
 python app/main.py
 ```
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests cover the gesture rules only, in `app/gestures.py`: an open palm, a fist, the two- and three-finger shapes that count as neither, and the strictness of the rule that a finger is extended only when its tip sits above its middle joint. They need nothing beyond Python, because the classification is kept out of the OpenCV and MediaPipe code. The video loop, the hand detector and the audio playback have no automated tests; they need a clip, the model file and a sound device.
+
+`.github/workflows/tests.yml` runs them on every push to `main` and on every pull request. A red run means the gesture rules changed: either a hand shape is classified differently from before, or `app/main.py` and `app/gestures.py` have fallen out of step. It says nothing about the video or audio path.
 
 ## Status
 
@@ -74,5 +87,6 @@ Webcam input, more gestures (next and previous surah, volume), and a choice of r
 ## Author
 
 Mazen Mohamed Fayez, [@MazenMohamed20](https://github.com/MazenMohamed20)
+
 
 
